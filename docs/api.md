@@ -1,32 +1,34 @@
 # API reference
 
-See [Examples](examples.md) for complete usage examples and [Troubleshooting](troubleshooting.md) for common setup issues.
+Start with the props below. For navigation and playback, see [loop modes](#loop-modes), [methods](#methods), [state](#state), and [events](#events). For a custom interface, see [button renderers](#button-renderers) and [the controls row](#complete-controls-row).
 
-| Prop                                                      | Default         | Purpose                                                                          |
-| --------------------------------------------------------- | --------------- | -------------------------------------------------------------------------------- |
-| `items`, `renderItem`                                     | Required        | Data and the function that renders each slide.                                   |
-| `keyExtractor`                                            | Item index      | Optional identity function for lists that change.                                |
-| `slidesPerView`                                           | `1`             | Positive number or `"auto"` for content-sized slides.                            |
-| `gap`                                                     | `16`            | Nonnegative gap in CSS pixels.                                                   |
-| `align`                                                   | `"start"`       | Logical `"start"`, `"center"`, or `"end"` alignment.                             |
-| `slidesToScroll`                                          | `1`             | Positive integer or `"page"`. See loop modes for edge behavior.                   |
-| `breakpoints`                                             | None            | Container minimum widths mapped to layout overrides.                             |
-| `loop`                                                    | `false`         | `false` for finite navigation, `true` for endpoint wrapping, or `"continuous"` for seamless looping. |
-| `startIndex`                                              | `0`             | Initial logical index. Later changes do not control selection.                   |
-| `autoplay`                                                | `false`         | `false` or `{ interval?: number }`. Interval defaults to 5000 milliseconds.      |
-| `pauseOnHover`                                            | `true`          | Temporarily suspend autoplay while hovered. Set to `false` to continue rotation. |
-| `navigation`                                              | `true`          | Show default previous and next buttons.                                          |
-| `pagination`                                              | `false`         | Show native numbered slide buttons.                                              |
-| `controls`                                                | Default buttons | Individual button renderers.                                                     |
-| `renderControls`                                          | None            | Replace the whole controls row with `(api, state) => ReactNode`.                 |
-| `apiRef`                                                  | None            | Optional ref for external commands. Cleared on unmount.                          |
-| `aria-label`                                              | `"Slides"`      | Accessible carousel name. Supply a specific name for each instance.              |
-| `aria-labelledby`                                         | None            | ID of a visible heading. Takes precedence over `aria-label`.                     |
-| `role`                                                    | `"region"`      | `"region"` or `"group"`.                                                         |
-| `dir`                                                     | Inherited       | `"ltr"` or `"rtl"`. Direction is measured from the viewport.                     |
-| `labels`                                                  | English         | Override previous, next, play, pause, pagination, slide, and goTo labels.        |
-| `className`, `style`                                      | None            | Root customization.                                                              |
-| `viewportClassName`, `slideClassName`, `controlClassName` | None            | Stable styling slots.                                                            |
+See [examples](examples.md) for complete components and [troubleshooting](troubleshooting.md) for common setup issues.
+
+| Prop | Default | Purpose |
+| ---- | ---- | ---- |
+| `items`, `renderItem` | Required | Data and the function that renders each slide. |
+| `keyExtractor` | Item index | Optional identity function for lists that change. |
+| `slidesPerView` | `1` | Positive number or `"auto"` for content-sized slides. |
+| `gap` | `16` | Nonnegative gap in CSS pixels. |
+| `align` | `"start"` | Logical `"start"`, `"center"`, or `"end"` alignment. |
+| `slidesToScroll` | `1` | Positive integer or `"page"`. See loop modes for edge behavior. |
+| `breakpoints` | None | Container minimum widths mapped to layout overrides. |
+| `loop` | `false` | `false` for finite navigation, `true` for endpoint wrapping, or `"continuous"` for seamless looping. |
+| `startIndex` | `0` | Initial logical index. Later changes do not control selection. |
+| `autoplay` | `false` | `false` or `{ interval?: number }`. Interval defaults to 5000 milliseconds. |
+| `pauseOnHover` | `true` | Temporarily suspend autoplay while hovered. Set to `false` to continue rotation. |
+| `navigation` | `true` | Show default previous and next buttons. |
+| `pagination` | `false` | Show native numbered slide buttons. |
+| `controls` | Default buttons | Individual button renderers. |
+| `renderControls` | None | Replace the whole controls row with `(api, state) => ReactNode`. |
+| `apiRef` | None | Optional ref for external commands. Cleared on unmount. |
+| `aria-label` | `"Slides"` | Accessible carousel name. Supply a specific name for each instance. |
+| `aria-labelledby` | None | ID of a visible heading. Takes precedence over `aria-label`. |
+| `role` | `"region"` | `"region"` or `"group"`. |
+| `dir` | Inherited | `"ltr"` or `"rtl"`. Direction is measured from the viewport. |
+| `labels` | English | Override previous, next, play, pause, pagination, slide, and goTo labels. |
+| `className`, `style` | None | Root customization. |
+| `viewportClassName`, `slideClassName`, `controlClassName` | None | Stable styling slots. |
 
 ## Rendering items
 
@@ -56,15 +58,15 @@ See the [continuous loop example](examples.md#continuous-looping).
 
 Pass a partial `CarouselLabels` object through `labels`. Omitted fields keep their English defaults.
 
-| Field        | Accepted value                             | Default                              |
+| Field | Accepted value | Default |
 | ------------ | ------------------------------------------ | ------------------------------------ |
-| `previous`   | String                                     | `"Previous slide"`                   |
-| `next`       | String                                     | `"Next slide"`                       |
-| `play`       | String                                     | `"Start slide rotation"`             |
-| `pause`      | String                                     | `"Stop slide rotation"`              |
-| `pagination` | String                                     | `"Choose a slide"`                   |
-| `slide`      | `(index: number, count: number) => string` | `"1 of 3"`, for example.             |
-| `goTo`       | `(index: number, count: number) => string` | `"Go to slide 1 of 3"`, for example. |
+| `previous` | String | `"Previous slide"` |
+| `next` | String | `"Next slide"` |
+| `play` | String | `"Start slide rotation"` |
+| `pause` | String | `"Stop slide rotation"` |
+| `pagination` | String | `"Choose a slide"` |
+| `slide` | `(index: number, count: number) => string` | `"1 of 3"`, for example. |
+| `goTo` | `(index: number, count: number) => string` | `"Go to slide 1 of 3"`, for example. |
 
 The label callbacks receive a zero-based index and the total item count.
 Add one to the index when displaying slide numbers.
@@ -125,14 +127,14 @@ See [custom controls and slide selection](examples.md#custom-controls-and-slide-
 For commands elsewhere in your application, pass a React ref through `apiRef` and call `apiRef.current`.
 See [external navigation](examples.md#external-navigation) for a complete example.
 
-| Method        | Use                                                                                 |
+| Method | Use |
 | ------------- | ----------------------------------------------------------------------------------- |
-| `next()`      | Advance by `slidesToScroll`.                                                        |
-| `previous()`  | Move backward by `slidesToScroll`.                                                  |
-| `goTo(index)` | Select a slide by its zero-based index.                                             |
-| `play()`      | Start enabled autoplay. At the end of a finite carousel, return to the first slide. |
-| `pause()`     | Pause autoplay until the user starts it again.                                      |
-| `getState()`  | Read the current selection, navigation availability, and playback state.            |
+| `next()` | Advance by `slidesToScroll`. |
+| `previous()` | Move backward by `slidesToScroll`. |
+| `goTo(index)` | Select a slide by its zero-based index. |
+| `play()` | Start enabled autoplay. At the end of a finite carousel, return to the first slide. |
+| `pause()` | Pause autoplay until the user starts it again. |
+| `getState()` | Read the current selection, navigation availability, and playback state. |
 
 `goTo()` clamps indices outside the item range to the nearest available end. Manual navigation pauses autoplay.
 
@@ -140,26 +142,26 @@ See [external navigation](examples.md#external-navigation) for a complete exampl
 
 Use `onStateChange` to update custom controls and counters.
 
-| Field                    | Use                                              |
+| Field | Use |
 | ------------------------ | ------------------------------------------------ |
-| `selectedIndex`          | Zero-based selected slide index.                 |
-| `visibleIndices`         | Indices of the slides currently visible.         |
-| `slideCount`             | Number of items.                                 |
-| `canPrevious`, `canNext` | Enable or disable your navigation buttons.       |
-| `isScrolling`            | Whether scrolling is in progress.                |
-| `playback`               | `disabled`, `paused`, `suspended`, or `playing`. |
+| `selectedIndex` | Zero-based selected slide index. |
+| `visibleIndices` | Indices of the slides currently visible. |
+| `slideCount` | Number of items. |
+| `canPrevious`, `canNext` | Enable or disable your navigation buttons. |
+| `isScrolling` | Whether scrolling is in progress. |
+| `playback` | `disabled`, `paused`, `suspended`, or `playing`. |
 
 `paused` requires an explicit restart. `suspended` resumes when a temporary condition, such as hover, ends.
 Selection and playback are managed by the carousel. Use the methods to change them.
 
 ## Events
 
-| Callback            | Argument       | When called                          |
+| Callback | Argument | When called |
 | ------------------- | -------------- | ------------------------------------ |
 | `onSelectionChange` | Selected index | On mount and when selection changes. |
-| `onPlaybackChange`  | Playback state | On mount and when playback changes.  |
-| `onStateChange`     | State object   | On mount and when state changes.     |
-| `onSettled`         | State object   | After scrolling stops.               |
+| `onPlaybackChange` | Playback state | On mount and when playback changes. |
+| `onStateChange` | State object | On mount and when state changes. |
+| `onSettled` | State object | After scrolling stops. |
 
 Use `onSelectionChange` to react to selection. Use `onSettled` when you need to wait for scrolling to finish.
 

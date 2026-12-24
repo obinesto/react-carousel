@@ -1,7 +1,6 @@
 # React Carousel
 
-A React carousel with slide-aware navigation, responsive layouts, and customizable controls.
-Requires React 18 or later.
+Show images, cards, or other React content in a carousel. Choose how many slides fit at each container width and whether navigation advances one slide or a full group. The package requires React 18 or later.
 
 ## Install
 
@@ -56,6 +55,8 @@ For custom appearance, import `@obinesto/react-carousel/core.css` instead and st
 - [Examples](https://github.com/obinesto/react-carousel/blob/main/docs/examples.md): images, responsive cards, variable widths, autoplay, and navigation.
 - [API reference](https://github.com/obinesto/react-carousel/blob/main/docs/api.md): props, methods, events, and interaction behavior.
 - [Styling](https://github.com/obinesto/react-carousel/blob/main/docs/styling.md): CSS imports, classes, and variables.
+
+For common setup and playback issues, see [Troubleshooting](https://github.com/obinesto/react-carousel/blob/main/docs/troubleshooting.md).
 
 ## License
 

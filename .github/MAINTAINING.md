@@ -1,5 +1,9 @@
 # Maintainer guide
 
+Run the checks below before preparing a release. The release workflow stages the package on npm. A maintainer approves it with 2FA, updates the source version, and tags the published commit.
+
+[Stage a release](#stage-a-release-from-publish) · [Review the package](#review-and-approve-a-release) · [Update the version](#after-publication) · [Create the GitHub release](#create-a-github-release-and-notes)
+
 ## Verification
 
 Use Node.js 26 or later.
@@ -41,7 +45,7 @@ npm run build:package
 npm stage publish --access public --tag latest
 ```
 
-Staging a new name creates a public `0.0.0-stage` placeholder.  Staged code requires approval before publication.
+Staging a new name creates a public `0.0.0-stage` placeholder. Staged code requires approval before publication.
 See [npm staged publishing](https://docs.npmjs.com/staged-publishing/) for new-package behavior.
 Configure the trusted publisher in the package settings, then review the pending stage using the approval steps below.
 Resolve that stage before another CI run attempts the same version.

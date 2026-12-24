@@ -1,6 +1,13 @@
 # Examples
 
-Use these examples with the default stylesheet. See the [API reference](api.md) for all options.
+Start with the [image carousel](#basic-image-carousel) and import the default stylesheet once. Then choose the example that matches your layout or controls.
+
+- [Responsive cards](#responsive-cards) change the number of visible slides with the container width. [Variable widths](#variable-widths) fit each slide to its content.
+- [Autoplay](#autoplay-and-playback-controls) adds a playback button. [External controls](#external-playback-controls) let you place it elsewhere.
+- [Custom navigation](#custom-navigation) replaces individual buttons. [Custom controls](#custom-controls-and-slide-selection) replace the whole row.
+- [Finite navigation](#finite-navigation) stops at the ends. [Continuous looping](#continuous-looping) wraps static images and text.
+
+See the [API reference](api.md) for all options.
 
 ## Basic image carousel
 
